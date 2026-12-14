@@ -1,0 +1,14 @@
+name: Publish
+on:
+  pull_request_target:
+    types: [closed]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - run: npm publish --provenance # want: PG007

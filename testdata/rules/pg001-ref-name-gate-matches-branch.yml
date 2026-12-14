@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+      - 'v4'
+jobs:
+  publish:
+    if: startsWith(github.ref_name, 'v4')
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - run: npm publish # want: PG001

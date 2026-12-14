@@ -1,0 +1,7 @@
+bin/
+dist/
+*.sarif
+.env
+.env.*
+*.pem
+*.key

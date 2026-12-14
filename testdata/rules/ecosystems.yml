@@ -1,0 +1,51 @@
+name: Release everything
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  pypi-twine:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - run: python -m twine upload dist/*
+        env:
+          TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }} # want: PG003
+  pypi-uv:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - run: uv publish
+  yarn:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - run: yarn npm publish
+  pnpm:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - run: pnpm -r publish --no-git-checks
+  changesets:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: changesets/action@89abcdef0123456789abcdef0123456789abcdef # v1
+        with:
+          publish: npx changeset publish
+  rubygems-gem:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    steps:
+      - run: gem push pkg/*.gem
+  rubygems-rake:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    steps:
+      - run: bundle exec rake release
+  cargo-ws:
+    runs-on: ubuntu-latest
+    environment: crates
+    steps:
+      - run: cargo workspaces publish --from-git

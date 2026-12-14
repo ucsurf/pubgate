@@ -1,0 +1,13 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # want: PG001

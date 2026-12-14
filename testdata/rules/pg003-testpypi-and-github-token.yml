@@ -1,0 +1,26 @@
+name: Publish
+on:
+  release:
+    types: [published]
+jobs:
+  testpypi:
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      contents: read
+    steps:
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # v1.14.0
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          password: ${{ secrets.TEST_PYPI_API_TOKEN }}
+  ghpackages:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

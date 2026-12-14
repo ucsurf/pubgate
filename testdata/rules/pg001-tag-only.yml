@@ -1,0 +1,13 @@
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@0123456789abcdef0123456789abcdef01234567 # v5
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # v1.14.0

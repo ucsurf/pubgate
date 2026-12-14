@@ -1,0 +1,15 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+jobs:
+  publish:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: npm publish # want: PG001

@@ -1,0 +1,11 @@
+name: Publish
+on:
+  release:
+    types: [published]
+jobs:
+  publish: # want: PG002
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # v1.14.0

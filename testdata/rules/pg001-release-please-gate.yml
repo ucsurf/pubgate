@@ -1,0 +1,21 @@
+name: release-please
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: googleapis/release-please-action@89abcdef0123456789abcdef0123456789abcdef # v4
+        id: release
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+        if: ${{ steps.release.outputs.release_created }}
+      - run: npm publish --provenance
+        if: ${{ steps.release.outputs.release_created }}

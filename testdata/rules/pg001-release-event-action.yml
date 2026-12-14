@@ -1,0 +1,15 @@
+name: Upload
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+jobs:
+  release-pypi:
+    if: github.event.action == 'published'
+    runs-on: ubuntu-latest
+    environment: release-pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # v1.14.0

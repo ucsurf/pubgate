@@ -1,0 +1,15 @@
+name: CI
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - run: npm publish --dry-run
+      - run: echo "run npm publish by hand"
+      - run: cargo publish --dry-run
+      - run: pip install twine

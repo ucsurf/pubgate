@@ -1,0 +1,15 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release: # want: PG002
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - uses: rubygems/configure-rubygems-credentials@89abcdef0123456789abcdef0123456789abcdef # v1
+      - run: bundle exec rake release:mygem

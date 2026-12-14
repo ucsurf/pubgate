@@ -1,0 +1,11 @@
+name: Reusable publish
+on:
+  workflow_call:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # v1.14.0

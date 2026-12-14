@@ -1,0 +1,8 @@
+# gitleaks configuration for pubgate.
+# Uses the default rule set. There is intentionally no allowlist: the test
+# fixtures use made-up values (a placeholder 40 character commit id, and
+# secret names that are only names, never values).
+title = "pubgate gitleaks config"
+
+[extend]
+useDefault = true

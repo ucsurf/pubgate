@@ -1,0 +1,15 @@
+name: Publish
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }} # want: PG007
+      - run: npm publish --provenance

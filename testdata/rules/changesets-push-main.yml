@@ -1,0 +1,17 @@
+name: Release
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - uses: changesets/action@89abcdef0123456789abcdef0123456789abcdef # want: PG001
+        with:
+          publish-script: pnpm changeset:publish

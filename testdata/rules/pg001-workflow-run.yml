@@ -1,0 +1,14 @@
+name: Publish after CI
+on:
+  workflow_run: # trigger
+    workflows: [CI]
+    types: [completed]
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: pypa/gh-action-pypi-publish@89abcdef0123456789abcdef0123456789abcdef # want: PG001

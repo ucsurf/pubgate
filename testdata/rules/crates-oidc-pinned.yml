@@ -1,0 +1,16 @@
+name: Publish
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v5
+      - uses: rust-lang/crates-io-auth-action@89abcdef0123456789abcdef0123456789abcdef # v1
+        id: auth
+      - run: scripts/publish-crates.py
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
